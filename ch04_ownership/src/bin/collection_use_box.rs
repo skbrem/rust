@@ -5,6 +5,6 @@ fn main () {
 }
 
 fn add_suffix(mut name: String) -> String {
-    name.push_str("Jr.");
+    name.push_str(" Jr.");
     name
 }
