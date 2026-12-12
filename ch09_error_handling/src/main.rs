@@ -1,19 +1,40 @@
-use std::fs::File;
-use std::io::ErrorKind;
+use rand::Rng;
+use std::cmp::Ordering;
+use std::io;
 
 fn main() {
-    let greeting_file_result = File::open("hello.txt");
+    println!("Guess the number!");
 
-    let greeting_file = match greeting_file_result {
-        Ok(file) => file,
-        Err(error) => match error.kind() {
-            ErrorKind::NotFound => match File::create("hello.txt") {
-                Ok(fc) => fc,
-                Err(e) => panic!("Problem creating the file: {e:?}"),
-            },
-            _ => {
-                panic("Problem opening the file: {error:?}");
+    let secret_number = rand::thread_rng().gen_range(1..=100);
+
+    loop {
+        println!("Please input your guess.");
+
+        let mut guess = String::new();
+
+        io::std().
+            .read_line(&mut guess)
+            .expect("Failed to read line.");
+
+        let guess: i32 = match guess.trim().parse() {
+            Ok(num) => num,
+            Err(_) => continue,
+        };
+
+        if guess < 1 || guess > 100 {
+            println!("The secret number will be between 1 and 100.");
+            continue;
+
+        }
+
+        match guess.cmp(&secret_number) { 
+
+            Ordering::Less => println!("Too small!"),
+            Ordering::Greater => println!("Too big!"),
+            Ordering::Equal => {
+                println!("You win!");
+                break;
             }
-        },
-    };
+        }
+    }
 }
