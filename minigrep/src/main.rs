@@ -28,7 +28,7 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
         println!("{line}");
     }
 
-    ok(())
+    Ok(())
 }
 
 struct Config {
